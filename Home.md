@@ -3,8 +3,9 @@ Welcome to the PREDICTD wiki! PREDICTD is a tensor decomposition model for imput
 **Publication:** Durham T, Libbrecht M, Howbert J, Bilmes J, Noble W. PaRallel Epigenomics Data Imputation with Cloud-based Tensor Decomposition. 2017. https://doi.org/10.1101/123927.
 
 **Tutorials:**
-[[Setting up a cluster]]
-[[Running PREDICTD to impute missing experiments from Roadmap Epigenomics]]
-[[Running PREDICTD to impute a new cell type]]
+
+* [[Setting up a cluster]]
+* [[Imputing missing experiments from Roadmap Epigenomics]]
+* [[Imputing data for a new cell type]]
 
 **Documentation:**
