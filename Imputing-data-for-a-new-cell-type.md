@@ -1,6 +1,7 @@
 PREDICTD can also be used to impute missing data for new cell types that are not included in the Roadmap Epigenomics project. In this case, a user must pre-process their data to make signal p-value tracks and upload these data to S3 along with a file mapping filenames to cell type and assay names. Then, these data sets can be assembled into a single tensor data structure and added to the Roadmap Epigenomics tensor for imputation.
 
-**Pre-processing data for PREDICTD**
+## Pre-processing data for PREDICTD
+
 PREDICTD operates on -log10 p-value tracks according to the Roadmap Epigenomics pipeline ([see here](http://egg2.wustl.edu/roadmap/web_portal/processed_data.html)), so users should process their data into this format before trying to impute missing experiments. This can be done on a local computer or cloud instance depending on user preference. We provide an example script below, and this example uses [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) for read alignment, [samtools](http://www.htslib.org/doc/samtools.html) for SAM/BAM file manipulation, and [MACS2](https://github.com/taoliu/MACS) for -log10 p-value signal generation.
 
 ```bash
@@ -43,7 +44,8 @@ s3://destination_bucket/predictd_input/Fetal_Spinal_Cord/H3K36me3/Fetal_Spinal_C
    Fetal_Spinal_Cord    H3K36me3
 ```
 
-**Running PREDICTD**
+## Running PREDICTD
+
 1. Use ssh to access the AWS cluster on which you plan to run the demo. If you have not yet set up a cluster, see this tutorial first: [[Setting up a cluster]].
 
 1. Navigate to the `/root/predictd` directory and run the `new_ct_demo.sh` script to start the demo. The script takes two positional arguments:  the S3 url to the file mapping data file urls to cell type/assay names, and the root S3 url for where the demo output should be written. Here's an example command line:
