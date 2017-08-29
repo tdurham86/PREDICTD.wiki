@@ -6,76 +6,37 @@
 
 1. If you do not already have a key pair, create one to use when logging into AWS Elastic Compute Cloud (EC2) instances on the cloud. For more information on key pairs and how to generate one for use with EC2, [see here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html#having-ec2-create-your-key-pair).
 
-1. Use the AWS Management Console to make a small AWS Elastic Compute Cloud (EC2) spot instance to use for starting the cluster. Spot instances are significantly cheaper than on-demand instances, but their availability is dependent on the demand for that instance type. See a guide for starting spot instances [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html).
+1. Use the AWS Management Console to make a small AWS Elastic Compute Cloud (EC2) spot instance to use for starting the cluster. Spot instances are significantly cheaper than on-demand instances, but their availability is dependent on the demand for that instance type and AWS can terminate them at any time. See a guide for starting spot instances [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html).
     * The m3.medium instance type works well.
-    * Use the PREDICTD Amazon Machine Image (AMI). Search using the term "PREDICTD" or the AMI ID ami-fb5ec09b.
-    * Be sure to select the key pair you previously generated.
+    * Use the PREDICTD Amazon Machine Image (AMI). Search using the term "PREDICTD" or the AMI ID: ami-fb5ec09b.
+    * On the "Configure" page, be sure to select the key pair you previously generated so that you can log into the instance once it starts up.
 
+1. Once the instance is ready, copy your key pair to the EC2 node with a call to scp from your local computer like so:
 
-Create a small Elastic Compute Cloud (EC2) instance like m3.medium (using a spot instance will make it cheaper). Search for and select the PREDICTD Amazon Machine Image (AMI, id=ami-fb5ec09b) when you have the option.
-
-Once the instance is ready, ssh to it using its public DNS address (available on the EC2 browser console). The command on linux should look like
-
-ssh -i /path/to/EC2_key.pem root@ec2-*-*-*-*.us-west-2.compute.amazonaws.com
-You should also generate an EC2 key pair and put it on the new EC2 instance. See AWS instructions here for generating a key pair. You can put it on the EC2 node with a call to scp from your local computer like so:
-
+```bash
 scp -i /path/to/EC2_key.pem /path/to/EC2_key.pem root@ec2-*-*-*-*.us-west-2.compute.amazonaws.com:/root/.ssh/
-Now, start up the cluster with a command line like the following. We recommend using a m4.xlarge instance for the head node, and a x1.16xlarge instance for the worker node. Always use spot instances for the workers by setting the --spot-price parameter, as this can save up to 90% on the cost of the workers.
+```
 
-/root/spark-ec2/spark-ec2 --key-pair=<EC2_keypair_name> --identity-file=/root/.ssh/<EC2_keypair_name>.pem --region=us-west-2 --ami=ami-fb5ec09b --master-instance-type=m4.xlarge --instance-type=x1.16xlarge --spot-price=2.00 --slaves=1 --spark-version=1.6.0 --hadoop-major-version=yarn --copy-aws-credentials --ganglia launch predictd-demo
-When it asks whether to reformat HDFS, say "yes". There are additional options for configuring the way the cluster is set up. See the spark-ec2 documentation for more info on the options. This will create two new instances in your AWS management console, one called predictd-demo-master (the head node of the cluster) and the other called predictd-demo-slave (the worker node of the cluster).
+    This key pair will also provide access credentials to the cluster you are about to set up.
 
-SSH to the predictd-demo-master machine to configure Spark and run the demo.
+1. Next, ssh to the newly created node using its public DNS address (see AWS documentation [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html)). The command on linux should look something like this:
 
-SSH to the predictd-demo-master instance. As you did for the node that you used to set up the cluster, check the EC2 console in the browser for the public DNS address and login as the "root" user:
-
+```bash
 ssh -i /path/to/EC2_key.pem root@ec2-*-*-*-*.us-west-2.compute.amazonaws.com
-Go to the /root/spark/conf directory and edit the spark-defaults.conf file to delete the first line (spark.executor.memory) and include the following lines (just copy and paste):
+```
 
-#The number of executors to run on the cluster (usually set to the 
-#number of available worker node cores divided by the cores per executor,
-#specified in the spark.executor.cores parameter below.
-spark.executor.instances 16
+1. Start up the cluster with a command line like the following. We recommend using a m4.xlarge instance for the head node, and a r3.8xlarge instance for the worker node. Always use spot instances for the workers by setting the --spot-price parameter, as this can save up to 90% on the cost of the workers. The head node will always be an on-demand instance, and it will never be terminated automatically or without warning by AWS. Always remember to terminate your cluster nodes once you are done with them to avoid being charged for idle instances.
 
-#The number of cores that should be accessible for each executor. A single executor
-#can run multiple jobs in parallel, but must exist on a single machine. I have found
-#that using 4 cores per executor works well.
-spark.executor.cores 4
+```bash
+/root/spark-ec2/spark-ec2 --key-pair=<EC2_keypair_name> --identity-file=/root/.ssh/<EC2_keypair_name>.pem --region=us-west-2 --ami=ami-fb5ec09b --master-instance-type=m4.xlarge --instance-type=r3.8xlarge --spot-price=2.00 --slaves=1 --spark-version=1.6.0 --hadoop-major-version=yarn --copy-aws-credentials --ganglia launch predictd-demo
+```
 
-#The amount of memory available to each executor. Usually works to set this to the
-#total available worker memory divided by the number of executors, with two GB or so
-#subtracted to allow some overhead.
-spark.executor.memory 54g
+    When it asks whether to reformat HDFS, say "yes". This will create two new instances in your AWS management console, one called predictd-demo-master (the head node of the cluster) and the other called predictd-demo-slave (the worker node of the cluster).
 
-#The number of cores to use on the driver program, which runs on the master node.
-spark.driver.cores 2
+1. Last, use ssh to access the predictd-demo-master machine in the same way as you did to the current node (just change the url that you are connecting to) to finalize cluster set-up. Have your AWS account access key and secret access key handy and run the following command:
 
-#The amount of memory the driver program can use on the master node.
-spark.driver.memory 12g
+```bash
+python /root/predictd/cluster_set_up.py --aws_access_key=<YOUR_ACCESS_KEY> --aws_secret_access_key=<YOUR_SECRET_ACCESS_KEY> --default_region=us-west-2 --slave_type=r3.8xlarge
+```
 
-#Related to the amount of memory available to the driver; I have found it
-#helpful to keep this value pretty close to the spark.driver.memory value.
-spark.driver.maxResultSize 10g
-The spark-defaults.conf file contains parameters describing the allocation of resources and the behavior of the Spark distributed processing engine. The values shown here assume that the cluster contains a m4.xlarge master node and a single x1.16xlarge worker node. If you run different instance types or different numbers of instances you may have to adjust these values to fit the new cluster resources.
-
-Edit the first line of the spark-env.sh file that sets the SPARK_LOCAL_DIRS environment variable to read:
-
-export SPARK_LOCAL_DIRS="/data/spark"
-This is the directory where Spark will write temporary files associated with the jobs that are running. The PREDICTD AMI comes with a 500 GB EBS drive that is mounted under /data, and we recommend that you specify a subdirectory on this drive.
-
-Set your S3 access key information as environment variables.
-
-export AWS_ACCESS_KEY_ID=<AWS_ACCESS>
-export AWS_SECRET_ACCESS_KEY=<AWS_SECRET> 
-Configure your connection to S3 by running the following command and providing it with your access key id and secret access key:
-
-aws configure
-When it asks for a region, put us-west-2, and when it asks for a default output format just leave that blank.
-
-Now, to propagate these configuration changes throughout the cluster run the following commands in order:
-
-/root/spark/sbin/stop-all.sh
-/root/spark-ec2/copy-dir /root/.aws
-/root/spark-ec2/copy-dir /root/spark/conf
-/root/spark/sbin/start-all.sh
-Make sure you have an S3 bucket in which to store the PREDICTD output. You can easily create buckets using the browser-based S3 console.
+    This script will configure access to S3, configure Spark to match the available resources on the cluster, and then restart Spark. You are now ready to use PREDICTD!
