@@ -43,3 +43,20 @@ s3://destination_bucket/predictd_input/Fetal_Spinal_Cord/H3K36me3/Fetal_Spinal_C
    Fetal_Spinal_Cord    H3K36me3
 ```
 
+**Running PREDICTD**
+1. Use ssh to access the AWS cluster on which you plan to run the demo. If you have not yet set up a cluster, see this tutorial first: [[Setting up a cluster]].
+
+1. Navigate to the `/root/predictd` directory and run the `new_ct_demo.sh` script to start the demo. The script takes two positional arguments:  the S3 url to the file mapping data file urls to cell type/assay names, and the root S3 url for where the demo output should be written. Here's an example command line:
+
+    ```bash
+    cd /root/predictd
+    ./new_ct_demo.sh s3://data-tdurham/signal_files/fetal_spinal_cord_filemap.txt s3://output-bucket/path/to/output/dir
+    ```
+
+    This script will impute data for the "Fetal Spinal Cord" cell type, for which we downloaded the data for seven assays (DNase, H3K4me1, H3K4me3, H3K9me3, H3K27ac, H3K27me3, and H3K36me3), processed it with the pre-processing script displayed above, and uploaded to S3 in the `data-tdurham` bucket. The script will assemble the bedgraph files into a tensor data structure, add is smaller tensor to the larger Roadmap Epigenomics tensor, train a PREDICTD model, and output bigWig tracks for the "Fetal Spinal Cord" cell type. Users that wish to impute their own data may use this tutorial as a template.
+
+1. View the generated tracks in the UCSC Genome Browser by downloading the `bigwigs/track_lines.txt` file from the results stored in S3, and then: 
+    1. Navigate to the UCSC Genome Browser (human reference hg19) in your web browser
+    1. Go to the page to add custom tracks (click the "add custom tracks" button under the browser view, or if there are already custom tracks loaded, click "manage custom tracks" and then "add custom tracks")
+    1. Copy the contents of `track_lines.txt` into the "Paste URLs or data" box and click "Submit".
+    1. Go back to the genome browser by clicking the "Go" button and navigate to one of the ENCODE Pilot Regions to see the data.
