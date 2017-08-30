@@ -20,9 +20,9 @@ The PREDICTD code base is a collection of Python scripts that are mostly run seq
 * [[cluster_set_up.py]]
 * [[generate_folds.py]]
 * [[impute_data.py]]
-* [[impute_with_models.py]]
 * [[quality_measures.py]]
 * [[train_bags.py]]
+* [[train_model.py]]
 * [[upload_genome_file_in_parts.py]]
 
 ### Libraries
