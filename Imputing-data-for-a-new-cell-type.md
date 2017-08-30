@@ -52,7 +52,7 @@ s3://destination_bucket/predictd_input/Fetal_Spinal_Cord/H3K36me3/Fetal_Spinal_C
 
     ```bash
     cd /root/predictd
-    ./new_ct_demo.sh s3://data-tdurham/signal_files/fetal_spinal_cord_filemap.txt s3://output-bucket/path/to/output/dir
+    ./new_ct_demo.sh s3://data-tdurham/fetalspinalcord_analysis/signal_files/fetal_spinal_cord_filemap.txt s3://output-bucket/path/to/output/dir
     ```
 
     This script will impute data for the "Fetal Spinal Cord" cell type, for which we downloaded the data for seven assays (DNase, H3K4me1, H3K4me3, H3K9me3, H3K27ac, H3K27me3, and H3K36me3), processed it with the pre-processing script displayed above, and uploaded to S3 in the `data-tdurham` bucket. The script will assemble the bedgraph files into a tensor data structure, add is smaller tensor to the larger Roadmap Epigenomics tensor, train a PREDICTD model, and output bigWig tracks for the "Fetal Spinal Cord" cell type. Users that wish to impute their own data may use this tutorial as a template.
