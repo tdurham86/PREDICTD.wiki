@@ -14,14 +14,17 @@ Welcome to the PREDICTD wiki! PREDICTD is a tensor decomposition model for imput
 
 The PREDICTD code base is a collection of Python scripts that are mostly run sequentially to assemble a data set, train one or more models, and generate the imputed output. The individual scripts are described in the links below, along with their usage and command line arguments.
 
+### Scripts
 * [[assemble_new_ct_datasets.py]]
 * [[assembled_data_to_rdd.py]]
 * [[cluster_set_up.py]]
 * [[generate_folds.py]]
 * [[impute_data.py]]
 * [[impute_with_models.py]]
-* [[predictd_lib.py]]
 * [[quality_measures.py]]
-* [[s3_library.py]]
 * [[train_bags.py]]
 * [[upload_genome_file_in_parts.py]]
+
+### Libraries
+* [[predictd_lib.py]]
+* [[s3_library.py]]
