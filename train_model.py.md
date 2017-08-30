@@ -62,7 +62,7 @@ optional arguments:
                         [default: 0.999]
   --epsilon EPSILON     A small value used for numerical stability in
                         computing the parameter updates in Adam. [default:
-                        1e-08]                                                                                                                                                                                                       [43/336]
+                        1e-08]
   -b BATCH_SIZE, --batch_size BATCH_SIZE
                         The number of stochastic gradient descent iterations
                         that should occur during each parallel SGD iteration
