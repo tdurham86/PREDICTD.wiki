@@ -1,0 +1,2 @@
+## Description:
+This library encapsulates some aspects of communication with Amazon Web Services Simple Storage Service (S3). It takes care of establishing a connection to the service through the `boto` package, and provides access to `boto` functions and some convenience functions for working with pickled python objects stored in S3.
