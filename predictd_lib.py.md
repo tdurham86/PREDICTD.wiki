@@ -1,0 +1,2 @@
+## Description:
+This is the core library of PREDICTD. It contains the functions that execute loading input data, initializing parameters and optimizing with stochastic gradient descent, and printing output.
