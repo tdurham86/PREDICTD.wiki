@@ -1,4 +1,4 @@
-##Set Up AWS Account (If You Don't Already Have One)
+## Set Up AWS Account (If You Don't Already Have One)
 
 1. Ensure that you have an account for Amazon Web Services (AWS), a Simple Storage Service (S3) bucket to store PREDICTD input/output, and access/secret access keys for your account. If you have already done this, go to step 2.
     1. Make an AWS account. [See here.](https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/) We also recommend that you review the different security credentials available for your account [here](http://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html). PREDICTD relies in particular on the [AWS account access keys](http://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys) and the [key-pairs](http://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#key-pairs).
@@ -7,7 +7,7 @@
 
 1. If you do not already have a key pair, create one to use when logging into AWS Elastic Compute Cloud (EC2) instances on the cloud. For more information on key pairs and how to generate one for use with EC2, [see here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html#having-ec2-create-your-key-pair).
 
-##Start Cluster Set Up
+## Start Cluster Set Up
 
 1. Use the AWS Management Console to make a small AWS Elastic Compute Cloud (EC2) spot instance to use for starting the cluster. Spot instances are significantly cheaper than on-demand instances, but their availability is dependent on the demand for that instance type and AWS can terminate them at any time. See a guide for starting spot instances [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html).
     * The m3.medium instance type works well.
