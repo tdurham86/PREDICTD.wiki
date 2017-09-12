@@ -11,7 +11,7 @@
 
 1. Use the AWS Management Console to make a small AWS Elastic Compute Cloud (EC2) spot instance to use for starting the cluster. Spot instances are significantly cheaper than on-demand instances, but their availability is dependent on the demand for that instance type and AWS can terminate them at any time. See a guide for starting spot instances [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html).
     * The m3.medium instance type works well.
-    * Use the PREDICTD Amazon Machine Image (AMI). Search using the term "PREDICTD" or the AMI ID: ami-fb5ec09b.
+    * Use the PREDICTD Amazon Machine Image (AMI). Search using the term "PREDICTD" or the AMI ID: ami-e7b5439f.
     * On the "Configure" page, be sure to select the key pair you previously generated so that you can log into the instance once it starts up.
 
 1. Once the instance is ready, copy your key pair to the EC2 node with a call to scp from your local computer like so:
