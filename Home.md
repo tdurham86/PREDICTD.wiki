@@ -48,3 +48,13 @@ PREDICTD relies on a few other software products that come pre-installed on the 
 * [scipy](https://www.scipy.org/) version 0.17.0
 * [smart_open](https://github.com/RaRe-Technologies/smart_open) version 1.4.0 *(for installations that use AWS S3 cloud storage)*
 * [sparkpickle](https://github.com/src-d/sparkpickle) version 1.0.1
+
+## Recommendations
+
+There are other tips and pieces of software that are not required, but that can nevertheless make your experience using AWS and Spark easier and more useful. This section has some assorted suggestions:
+
+* It is really helpful to have a client program to make it easier to browse S3 storage from a local machine, to manage smaller uploads/downloads, and to handle certain configuration tasks. A particularly nice client for Windows is called [CloudBerry Explorer](https://www.cloudberrylab.com/explorer/amazon-s3.aspx). It is well-designed, and has a free version that allows access to all of the most essential functionality with a more fully-featured version available for purchase.
+
+* Computing in a distributed framework like Spark can make debugging difficult. To get a better idea of what code Spark is executing and what resources are being used on the cluster, make sure to look at the Spark console and the Ganglia cluster monitoring report. Both are available from specific ports on your cluster node (for Ganglia to be available after cluster initiation with `spark-ec2` you must have given `spark-ec2` the `--ganglia` option on the command line).
+    * Spark UI: http://public.DNS.of.your.instance:8080
+    * Ganglia UI: http;//public.DNS.of.your.instance:5080/ganglia
